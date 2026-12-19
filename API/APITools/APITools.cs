@@ -124,6 +124,9 @@ namespace API
             response.Headers.Add("Content-Type", contentType);
             response.Headers.Add("Call-Status", statusResult); //lets caller know data is in payload
             response.Headers.Add("Access-Control-Expose-Headers", "Call-Status"); //needed by silly browser to read call-status
+            response.Headers.Add("Access-Control-Allow-Origin", "*");
+            response.Headers.Add("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+            response.Headers.Add("Access-Control-Allow-Headers", "Content-Type, Authorization, x-api-key");
 
             //STAGE 2 : METADATA ABOUT CALL
             var finalPayloadJson = new JObject();
